@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php spark migrate:version:*)",
+      "Bash(php spark db:query:*)",
+      "Bash(php:*)",
+      "Bash(rm:*)",
+      "Bash(composer validate:*)",
+      "Bash(composer:*)",
+      "Bash(mkdir:*)",
+      "Bash(mv:*)",
+      "Bash(cp:*)",
+      "Bash(find:*)",
+      "Bash(echo:*)",
+      "Bash(git add:*)",
+      "Bash(grep:*)",
+      "Bash(curl:*)",
+      "Bash(psql:*)"
+    ],
+    "deny": [],
+    "defaultMode": "acceptEdits",
+    "additionalDirectories": [
+      "C:\\c\\laragon\\www"
+    ]
+  }
+}

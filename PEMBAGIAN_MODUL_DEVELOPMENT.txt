@@ -1,0 +1,284 @@
+================================================================================
+                    PEMBAGIAN MODUL DEVELOPMENT - SNIA CONFERENCE SYSTEM
+                               Untuk 2 Tim Pengembang
+================================================================================
+
+OVERVIEW SISTEM:
+- SNIA Conference Management System
+- Framework: CodeIgniter 4 + PostgreSQL
+- Arsitektur: MVC dengan Role-Based Access Control
+- Role: Admin, Presenter, Reviewer, Audience
+
+================================================================================
+                                MODUL 1 (TIM A)
+                        CONTENT MANAGEMENT & SUBMISSION SYSTEM
+================================================================================
+
+🎯 FOKUS UTAMA: Pengelolaan Konten, Abstract Submission, dan Review Workflow
+
+📋 KOMPONEN YANG DIKERJAKAN:
+
+1. PRESENTER MANAGEMENT SYSTEM
+   ├── Controllers:
+   │   ├── Presenter/PresenterController.php (✅ SUDAH ADA)
+   │   └── API/AbstractApiController.php
+   ├── Models:
+   │   ├── AbstractModel.php (✅ SUDAH ADA)
+   │   ├── AbstractCategoryModel.php
+   │   └── ReviewModel.php
+   ├── Views:
+   │   ├── roles/presenter/dashboard.php (✅ SUDAH ADA)
+   │   ├── roles/presenter/abstracts.php (✅ SUDAH ADA)
+   │   ├── roles/presenter/presentations.php (✅ SUDAH ADA)
+   │   └── roles/presenter/event_schedule.php (✅ SUDAH ADA)
+   └── Features:
+       ├── Abstract submission dengan file upload
+       ├── Revision workflow system
+       ├── Review status tracking
+       ├── Title & content management
+       └── Category classification
+
+2. REVIEWER SYSTEM
+   ├── Controllers:
+   │   ├── Reviewer/ReviewerController.php (✅ SUDAH ADA)
+   │   └── API/ReviewApiController.php
+   ├── Models:
+   │   └── ReviewModel.php (shared dengan presenter)
+   ├── Views:
+   │   ├── roles/reviewer/dashboard.php (✅ SUDAH ADA)
+   │   ├── roles/reviewer/assigned.php (✅ SUDAH ADA)
+   │   ├── roles/reviewer/reviews.php (✅ SUDAH ADA)
+   │   └── roles/reviewer/review_form.php
+   └── Features:
+       ├── Abstract assignment system
+       ├── Review scoring & recommendation
+       ├── Comment system
+       ├── Review history tracking
+       └── Revision request workflow
+
+3. CONTENT MANAGEMENT FEATURES
+   ├── Abstract Categories Management
+   ├── Review Workflow Engine
+   ├── File Upload & Management
+   ├── Revision Tracking System
+   └── Content Approval Workflow
+
+🛠️ DATABASE TABLES YANG DIKERJAKAN:
+   - abstracts
+   - abstract_categories  
+   - reviews
+   - abstract_revisions (migration sudah ada)
+   - review_assignments
+
+📁 FILE STRUCTURE FOKUS:
+   ├── app/Controllers/Presenter/
+   ├── app/Controllers/Reviewer/
+   ├── app/Controllers/API/AbstractApiController.php
+   ├── app/Controllers/API/ReviewApiController.php
+   ├── app/Models/AbstractModel.php
+   ├── app/Models/ReviewModel.php
+   ├── app/Models/AbstractCategoryModel.php
+   ├── app/Views/roles/presenter/
+   ├── app/Views/roles/reviewer/
+   └── app/Database/Migrations/*Abstract*
+
+⚡ INTEGRASI POINTS:
+   - Auth system (shared dengan Modul 2)
+   - User management (shared)
+   - Event data (dari Modul 2)
+   - Registration status (dari Modul 2)
+
+================================================================================
+                                MODUL 2 (TIM B)  
+                        BUSINESS OPERATIONS & FINANCIAL SYSTEM
+================================================================================
+
+🎯 FOKUS UTAMA: Event Management, Payment System, dan Administrative Operations
+
+📋 KOMPONEN YANG DIKERJAKAN:
+
+1. ADMIN MANAGEMENT SYSTEM  
+   ├── Controllers:
+   │   ├── Admin/AdminController.php (✅ SUDAH ADA)
+   │   ├── API/AdminApiController.php
+   │   └── API/SystemApiController.php
+   ├── Models:
+   │   ├── UserModel.php
+   │   ├── EventModel.php
+   │   ├── SystemSettingModel.php
+   │   └── NotificationModel.php
+   ├── Views:
+   │   ├── roles/admin/dashboard.php (✅ SUDAH ADA)
+   │   ├── roles/admin/users.php (✅ SUDAH ADA)
+   │   ├── roles/admin/events.php (✅ SUDAH ADA)
+   │   ├── roles/admin/registrations.php (✅ SUDAH ADA)
+   │   ├── roles/admin/settings.php (✅ SUDAH ADA)
+   │   └── roles/admin/analytics.php (✅ SUDAH ADA)
+   └── Features:
+       ├── User management (CRUD)
+       ├── Event management (CRUD)
+       ├── System configuration
+       ├── Analytics & reporting
+       └── Notification system
+
+2. FINANCIAL & REGISTRATION SYSTEM
+   ├── Controllers:
+   │   ├── API/PaymentApiController.php
+   │   ├── API/RegistrationApiController.php
+   │   ├── API/VoucherApiController.php
+   │   └── API/CertificateApiController.php
+   ├── Models:
+   │   ├── PaymentModel.php (✅ SUDAH ADA)
+   │   ├── RegistrationModel.php
+   │   ├── PendingRegistrationModel.php
+   │   ├── VoucherModel.php
+   │   ├── CertificateModel.php (✅ SUDAH ADA)
+   │   └── LoaModel.php (✅ SUDAH ADA)
+   ├── Views:
+   │   ├── roles/audience/dashboard_clean.php (✅ SUDAH ADA)
+   │   ├── roles/audience/registrations.php (✅ SUDAH ADA)
+   │   ├── roles/audience/certificates.php (✅ SUDAH ADA)
+   │   ├── roles/audience/payment_history.php (✅ SUDAH ADA)
+   │   └── roles/presenter/registrations.php (✅ SUDAH ADA)
+   └── Features:
+       ├── Event registration system
+       ├── Payment gateway integration
+       ├── Voucher & discount system
+       ├── Certificate generation
+       ├── LOA (Letter of Acceptance) system
+       └── QR code generation
+
+3. EVENT & SCHEDULE MANAGEMENT
+   ├── Controllers:
+   │   ├── DashboardController.php (✅ SUDAH ADA)
+   │   ├── API/EventApiController.php
+   │   └── API/QrCodeApiController.php
+   ├── Models:
+   │   └── EventModel.php
+   ├── Views:
+   │   ├── roles/audience/event_schedule.php (✅ SUDAH ADA)
+   │   └── shared layouts untuk semua role
+   └── Features:
+       ├── Event scheduling system
+       ├── Calendar integration
+       ├── Attendance tracking (QR)
+       └── Event capacity management
+
+🛠️ DATABASE TABLES YANG DIKERJAKAN:
+   - users
+   - events
+   - registrations
+   - payments
+   - vouchers
+   - certificates
+   - loas
+   - qr_codes
+   - system_settings
+   - notifications
+
+📁 FILE STRUCTURE FOKUS:
+   ├── app/Controllers/Admin/
+   ├── app/Controllers/DashboardController.php
+   ├── app/Controllers/Auth/
+   ├── app/Controllers/API/PaymentApiController.php
+   ├── app/Controllers/API/RegistrationApiController.php
+   ├── app/Controllers/API/EventApiController.php
+   ├── app/Models/UserModel.php
+   ├── app/Models/EventModel.php
+   ├── app/Models/PaymentModel.php
+   ├── app/Models/RegistrationModel.php
+   ├── app/Models/CertificateModel.php
+   ├── app/Models/LoaModel.php
+   ├── app/Views/roles/admin/
+   ├── app/Views/roles/audience/
+   ├── app/Views/shared/
+   └── public/css/
+
+⚡ INTEGRASI POINTS:
+   - Abstract status (dari Modul 1)
+   - Review results (dari Modul 1)
+   - User authentication (shared)
+   - Event data untuk abstract submission
+
+================================================================================
+                              KOORDINASI ANTAR TIM
+================================================================================
+
+🔄 SHARED COMPONENTS (Koordinasi Diperlukan):
+   1. Authentication System (Auth/AuthController.php)
+   2. User Model & Management
+   3. Database Schema Design
+   4. API Documentation
+   5. Route Configuration
+   6. Base Layout & CSS Framework
+
+📝 DEVELOPMENT WORKFLOW:
+   1. Setup development branch terpisah untuk masing-masing modul
+   2. Regular sync meeting untuk API contract discussion
+   3. Shared database schema dalam repository documentation
+   4. Integration testing setelah masing-masing modul selesai
+
+🗓️ MILESTONE SUGGESTIONS:
+   
+   PHASE 1 (2-3 minggu):
+   ├── Modul 1: Basic presenter & reviewer functionality
+   └── Modul 2: Basic admin & registration functionality
+   
+   PHASE 2 (2-3 minggu):
+   ├── Modul 1: Advanced review workflow & revision system
+   └── Modul 2: Payment integration & certificate system
+   
+   PHASE 3 (1-2 minggu):
+   ├── Integration testing
+   ├── UI/UX polish
+   └── Bug fixes & optimization
+
+================================================================================
+                                CATATAN PENTING
+================================================================================
+
+⚠️  DEPENDENCIES ALERT:
+   - Modul 1 membutuhkan event data dari Modul 2 untuk abstract submission
+   - Modul 2 membutuhkan review status dari Modul 1 untuk payment & certificate
+   - Kedua modul sharing user authentication system
+
+🛡️ SECURITY CONSIDERATIONS:
+   - Role-based access control harus konsisten di kedua modul
+   - File upload security (Modul 1)
+   - Payment gateway security (Modul 2)
+   - Session management coordination
+
+📊 CURRENT STATUS:
+   ✅ SUDAH SELESAI:
+   - Basic presenter workflow (dashboard, abstracts, presentations)
+   - Basic reviewer system (assigned, reviews)
+   - Basic admin system (users, events management)
+   - Authentication & role management
+   - Database models & migrations
+   - UI layouts untuk semua role
+   - Payment system integration
+   - Certificate & LOA generation
+
+   🔄 DALAM PENGEMBANGAN:
+   - Advanced review workflow
+   - Payment gateway integration
+   - Analytics & reporting
+   - Email notification system
+
+================================================================================
+                              CONTACT & RESOURCES
+================================================================================
+
+📂 Repository: https://github.com/zallekun/sniap_app
+🌿 Main Branch: feature/reviewer-dashboard  
+📚 Documentation: /docs folder (create if needed)
+🐛 Issue Tracking: GitHub Issues
+💬 Communication: [Define team communication channel]
+
+================================================================================
+                                    END
+================================================================================
+
+Generated: <?= date('Y-m-d H:i:s') ?>
+Project: SNIA Conference Management System
+Version: v1.0 Development Split
